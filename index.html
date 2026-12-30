@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سنة سعيدة 2027</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #050816;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+h1 {
+  font-size: clamp(35px, 8vw, 65px);
+  color: #00ffc3;
+  text-shadow: 0 0 20px #00ffc3;
+}
+
+.year {
+  font-size: clamp(75px, 18vw, 140px);
+  font-weight: bold;
+  color: gold;
+  text-shadow: 0 0 30px orange;
+  margin: 15px;
+}
+
+p {
+  font-size: 23px;
+  color: #ddd;
+}
+
+button {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #00ffc3;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.signature {
+  color: gold;
+  margin-top: 25px;
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="content">
+  <h1>سنة سعيدة ❤️</h1>
+  <div class="year">2027</div>
+  <p>عام جديد مليء بالأمل والنجاح</p>
+  <button onclick="celebrate()">🎆 اضغط للاحتفال</button>
+  <div class="signature">من حسين عادل ❤️</div>
+</div>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+function celebrate() {
+  for (let j = 0; j < 8; j++) {
+    let x = Math.random() * canvas.width;
+    let y = Math.random() * canvas.height * 0.7;
+
+    for (let i = 0; i < 65; i++) {
+      let angle = Math.random() * Math.PI * 2;
+      let speed = Math.random() * 5 + 1;
+
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 80,
+        color: ["#00ffc3", "gold", "#ff4d8d", "#ffffff"][
+          Math.floor(Math.random() * 4)
+        ]
+      });
+    }
+  }
+}
+
+function animate() {
+  ctx.fillStyle = "rgba(5,8,22,0.18)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.04;
+    p.life--;
+
+    ctx.globalAlpha = p.life / 80;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p.life <= 0) particles.splice(i, 1);
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animate);
+}
+
+animate();
+setInterval(celebrate, 1500);
+</script>
+
+</body>
+</html>
